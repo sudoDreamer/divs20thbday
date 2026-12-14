@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="bg" cx="81%" cy="42%" r="68%"><stop stop-color="#154b46"/><stop offset=".55" stop-color="#112b2c"/><stop offset="1" stop-color="#0c1617"/></radialGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fa69a"/><stop offset=".45" stop-color="#2f8178"/><stop offset="1" stop-color="#1c544f"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff2b8"/><stop offset="1" stop-color="#d7c26c"/></linearGradient>
+    <linearGradient id="veil"><stop stop-color="#0c1617"/><stop offset=".65" stop-color="#0c1617" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bottom" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0c1617" stop-opacity="0"/><stop offset="1" stop-color="#0c1617"/></linearGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.4" fill="#fff" opacity=".3"/></pattern>
+    <filter id="shadow"><feDropShadow dx="10" dy="20" stdDeviation="20" flood-color="#000" flood-opacity=".35"/></filter>
+    <filter id="grain"><feTurbulence baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="1810" cy="170" r="300" fill="url(#dots)" opacity=".25"/>
+  <g transform="rotate(12 1570 590)">
+    <rect x="1110" y="270" width="710" height="590" rx="7" fill="#091714" opacity=".6" transform="translate(20 23)"/>
+    <rect x="1110" y="270" width="710" height="590" rx="7" fill="url(#blue)"/>
+    <path d="M1143 307H1785M1143 821H1785" stroke="#a5d6ca" stroke-width="1" opacity=".28"/>
+    <path d="M1230 337 1673 800M1252 319 1695 781" stroke="#a5d6ca" stroke-width="1" opacity=".1"/>
+  </g>
+  <g transform="translate(16 20) rotate(-12 1470 540)" filter="url(#shadow)">
+    <path d="M1100 155H1785V369C1758 369 1758 409 1785 409V877H1100V409C1127 409 1127 369 1100 369Z" fill="url(#paper)"/>
+    <path d="M1135 389H1748" stroke="#8b7b3c" stroke-dasharray="7 9" opacity=".5"/>
+    <text x="1150" y="777" font-family="Impact,Arial Black,Arial,sans-serif" font-size="555" font-weight="900" letter-spacing="-22" fill="#173330">20</text>
+    <g fill="#173330" opacity=".65"><rect x="1145" y="187" width="4" height="42"/><rect x="1155" y="187" width="8" height="42"/><rect x="1170" y="187" width="3" height="42"/><rect x="1179" y="187" width="5" height="42"/><rect x="1191" y="187" width="3" height="42"/><rect x="1200" y="187" width="9" height="42"/><rect x="1215" y="187" width="3" height="42"/><rect x="1223" y="187" width="5" height="42"/></g>
+    <path d="M1550 201H1740M1640 217H1740" stroke="#173330" stroke-width="2" opacity=".35"/>
+  </g>
+  <g transform="translate(1740 275) rotate(12)"><path d="m0-105 20 63 55-36-22 63 66 10-58 31 43 51-65-9-4 66-36-56-48 45 3-67-66 2 53-39-46-48 66 7Z" fill="#f17c68"/><circle r="17" fill="#194941"/></g>
+  <path d="M1018 840c51-65 145-75 170-39 28 43-67 67-106 48-43-21 72-95 178-50" fill="none" stroke="#f17c68" stroke-width="5" stroke-linecap="round"/>
+  <path d="m1682 909 50-19 2 43" stroke="#a5d6ca" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect width="1920" height="1080" fill="url(#veil)"/>
+  <rect width="1920" height="1080" fill="url(#bottom)"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity=".022"/>
+</svg>

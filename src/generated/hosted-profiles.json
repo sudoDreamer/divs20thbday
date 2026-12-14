@@ -1,0 +1,38 @@
+[
+  {
+    "id": "divisha",
+    "name": "Divisha",
+    "avatar": "/artwork/profiles/divisha.svg",
+    "mood": "Classic cinema",
+    "tagline": "",
+    "heroEyebrow": "BIRTHDAY ORIGINAL",
+    "heroTitle": "DIVISHA: THE ORIGINAL",
+    "heroDescription": "Birthday messages from family and friends.",
+    "heroArtwork": "/artwork/brand/divisha-hero.svg",
+    "heroMobileArtwork": "/artwork/brand/divisha-hero-mobile.svg"
+  },
+  {
+    "id": "divu",
+    "name": "Divu",
+    "avatar": "/artwork/profiles/divu.svg",
+    "mood": "Playful collage",
+    "tagline": "",
+    "heroEyebrow": "BIRTHDAY ORIGINAL",
+    "heroTitle": "THE DIVU: ERA",
+    "heroDescription": "Wishes, clips and memories from your people.",
+    "heroArtwork": "/artwork/brand/divu-hero.svg",
+    "heroMobileArtwork": "/artwork/brand/divu-hero-mobile.svg"
+  },
+  {
+    "id": "divv",
+    "name": "Divv",
+    "avatar": "/artwork/profiles/divv.svg",
+    "mood": "After hours",
+    "tagline": "",
+    "heroEyebrow": "BIRTHDAY ORIGINAL",
+    "heroTitle": "DIVV: AFTER HOURS",
+    "heroDescription": "A birthday collection, in twenty parts.",
+    "heroArtwork": "/artwork/brand/divv-hero.svg",
+    "heroMobileArtwork": "/artwork/brand/divv-hero-mobile.svg"
+  }
+]

@@ -1,0 +1,8 @@
+media-inbox/
+public/media/generated/
+public/media/shared/
+.media-work/
+.cache/
+test-results/
+playwright-report/
+tests/

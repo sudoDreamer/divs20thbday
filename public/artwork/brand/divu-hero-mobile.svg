@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1400" viewBox="0 0 900 1400">
+  <defs>
+    <radialGradient id="bg" cx="90%" cy="63%" r="75%"><stop stop-color="#22675c"/><stop offset=".58" stop-color="#102f2b"/><stop offset="1" stop-color="#0c1617"/></radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0aa"/><stop offset="1" stop-color="#d4bf73"/></linearGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c1617"/><stop offset=".33" stop-color="#0c1617" stop-opacity=".15"/><stop offset=".8" stop-color="#0c1617" stop-opacity="0"/><stop offset="1" stop-color="#0c1617"/></linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="900" height="1400" fill="url(#bg)"/>
+  <g transform="rotate(13 670 1000)"><rect x="385" y="610" width="650" height="665" rx="6" fill="#3c9382"/><rect x="409" y="635" width="600" height="615" rx="3" fill="none" stroke="#b0d9c9" opacity=".3"/></g>
+  <g transform="rotate(-12 620 960)">
+    <path d="M340 565H966V773C941 773 941 813 966 813V1220H340V813C365 813 365 773 340 773Z" fill="#071a17" opacity=".6" transform="translate(15 22)"/>
+    <path d="M340 565H966V773C941 773 941 813 966 813V1220H340V813C365 813 365 773 340 773Z" fill="url(#paper)"/>
+    <path d="M376 793H930" stroke="#8b7b3c" stroke-dasharray="7 8" opacity=".5"/>
+    <text x="377" y="1140" font-family="Impact,Arial Black,Arial,sans-serif" font-size="504" font-weight="900" letter-spacing="-20" fill="#173330">20</text>
+    <g fill="#173330" opacity=".5"><rect x="379" y="600" width="4" height="38"/><rect x="390" y="600" width="9" height="38"/><rect x="406" y="600" width="3" height="38"/><rect x="415" y="600" width="5" height="38"/><rect x="428" y="600" width="3" height="38"/><rect x="437" y="600" width="8" height="38"/><rect x="451" y="600" width="3" height="38"/></g>
+  </g>
+  <path d="m842 507 21 53 49-29-20 53 57 12-50 25 34 46-56-9-4 56-30-47-42 38 3-57-56 2 44-33-38-42 56 6Z" fill="#f17c68"/>
+  <path d="M298 1167c56-62 126-70 152-39 29 37-65 63-98 43-30-19 61-86 140-50" fill="none" stroke="#f17c68" stroke-width="4" stroke-linecap="round"/>
+  <rect width="900" height="1400" fill="url(#veil)"/>
+  <rect width="900" height="1400" filter="url(#grain)" opacity=".025"/>
+</svg>

@@ -1,0 +1,474 @@
+/* A shared streaming layout, with a different art direction for each profile. */
+.profile-experience {
+  min-height: 100dvh;
+}
+.theme-divisha {
+  background: #141310;
+}
+.theme-divu {
+  background: #101818;
+}
+.theme-divv {
+  background: #0e1015;
+}
+.theme-divu .header-solid {
+  background: #101818f7;
+}
+.theme-divv .header-solid {
+  background: #0e1015f7;
+}
+.theme-divu .collection-page > h1 {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-weight: 800;
+}
+.theme-divv .collection-page > h1 {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.015em;
+}
+.browse-page {
+  --profile-accent: #d5b18a;
+  --profile-ink: #eee4d6;
+}
+.browse-page .hero {
+  min-height: 620px;
+  height: 76vh;
+  max-height: 840px;
+}
+.browse-page .hero-content {
+  padding-top: clamp(145px, 18vh, 210px);
+  max-width: min(49vw, 660px);
+}
+.browse-page .hero-original {
+  margin-bottom: 28px;
+  color: #d0ccc5;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+.browse-page .hero-title {
+  width: fit-content;
+  max-width: 100%;
+}
+.browse-page .hero-title > span,
+.browse-page .hero-title > em {
+  max-width: 100%;
+}
+.browse-page .hero-meta {
+  margin-top: 25px;
+  font-size: 11px;
+  gap: 14px;
+  color: #aaa6a0;
+}
+.browse-page .birthday-pill {
+  color: #ddd8d0;
+  border-color: #ffffff45;
+  letter-spacing: 1px;
+  font-size: 8px;
+}
+.browse-page .hero-description {
+  font-size: 14px;
+  max-width: 350px;
+  line-height: 1.65;
+  color: #b8b5af;
+  margin-top: 18px;
+}
+.browse-page .hero-buttons {
+  margin-top: 25px;
+  gap: 10px;
+}
+.browse-page .hero-buttons .btn {
+  padding: 13px 23px;
+  font-size: 13px;
+  min-height: 46px;
+}
+.browse-page .btn-upcoming:disabled {
+  background: #d6d5d0;
+  color: #343434;
+  opacity: 0.86;
+}
+.browse-page .browse-rails {
+  margin-top: -22px;
+  padding-bottom: 8px;
+}
+.browse-page .rail-heading {
+  margin-bottom: 16px;
+}
+.browse-page .rail-heading h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.originals-heading {
+  margin: 0 var(--gutter) 17px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+.originals-collection .rail-heading-compact {
+  min-height: 44px;
+  margin-bottom: 10px;
+}
+.originals-collection .movie-rail:first-of-type .rail-heading-compact {
+  margin-top: -51px;
+}
+@media (min-width: 761px) {
+  .originals-collection .rail-heading-compact {
+    display: none;
+  }
+  .originals-collection .movie-card {
+    flex: 0 0 calc((100vw - var(--gutter) - var(--gutter) - 48px) / 5);
+    min-width: 0;
+    max-width: none;
+  }
+  .originals-collection .poster-rail .movie-card {
+    flex-basis: calc((100vw - var(--gutter) - var(--gutter) - 80px) / 5);
+  }
+}
+.mood-divisha .originals-heading {
+  color: #e4dfd7;
+}
+.mood-divu .originals-heading {
+  color: #eee9d9;
+  font-weight: 700;
+}
+.mood-divv .originals-heading {
+  color: #dce2ee;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+@media (max-width: 520px) {
+  .originals-heading {
+    font-size: 17px;
+  }
+}
+.browse-page .card-caption > span:only-child {
+  color: #aaa;
+  font-size: 10px;
+}
+.mood-divv .movie-card-tall {
+  padding-left: 0;
+}
+.mood-divv .movie-card-tall .card-caption {
+  padding-left: 0;
+}
+.browse-page .rail-navigation > span {
+  display: none;
+}
+.browse-page .site-footer {
+  justify-content: flex-start;
+  padding-top: 12px;
+  padding-bottom: 30px;
+  border-top: 1px solid #ffffff09;
+  margin: 0 var(--gutter);
+  padding-left: 0;
+  padding-right: 0;
+  gap: 24px;
+  min-height: 80px;
+}
+.browse-page .site-footer > .footer-edition {
+  display: inline;
+  margin-right: auto;
+  letter-spacing: 0.5px;
+  color: #777;
+  font-size: 10px;
+}
+.browse-page .site-footer > a {
+  font-size: 10px;
+  min-height: 44px;
+}
+.detail-title-art {
+  font-weight: 400;
+}
+
+/* Divisha: warm cinema, sculptural light and quiet serif typography. */
+.mood-divisha {
+  background: #141310;
+  --profile-accent: #d5b18a;
+}
+.mood-divisha .hero {
+  background: #17120f;
+}
+.mood-divisha .hero-shade {
+  background:
+    linear-gradient(90deg, #15120ff2 0%, #15120f9c 36%, #15120f08 70%),
+    linear-gradient(0deg, #141310 0%, #14131044 18%, transparent 44%);
+}
+.mood-divisha .hero-title {
+  color: #f1e9dd;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(72px, 7.4vw, 118px);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.96;
+}
+.mood-divisha .hero-title > em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.56em;
+  letter-spacing: -0.045em;
+  font-style: italic;
+  color: #c7b295;
+  margin: 8px 0 0;
+  line-height: 1.22;
+}
+.mood-divisha .hero-buttons .btn-secondary {
+  background: #cbb8971c;
+}
+.mood-divisha .rail-heading h2 {
+  color: #e4dfd7;
+}
+
+/* Divu: a ticket-wall collage, teal shadows and bold paper-cut lettering. */
+.mood-divu {
+  --profile-accent: #f3d470;
+  --profile-ink: #fff2c4;
+  background: #101818;
+}
+.mood-divu .hero {
+  background: #0e2220;
+}
+.mood-divu .hero-shade {
+  background:
+    linear-gradient(90deg, #0e1c1ae8 0%, #0e1c1a82 39%, transparent 70%),
+    linear-gradient(0deg, #101818 0%, #10181844 17%, transparent 42%);
+}
+.mood-divu .hero-title {
+  font-family: 'Arial Black', Arial, sans-serif;
+  color: #fff1cf;
+  font-size: clamp(66px, 6.8vw, 109px);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.92;
+}
+.mood-divu .hero-title > em {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 0.97em;
+  color: #f0cf67;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  transform: rotate(-4deg);
+  transform-origin: 20% 50%;
+  line-height: 1.12;
+  margin-top: 3px;
+  text-shadow: 3px 4px 0 #24574d;
+}
+.mood-divu .birthday-pill {
+  color: #efdd9c;
+  border-color: #e3cb7655;
+}
+.mood-divu .hero-description {
+  color: #b5c4bc;
+}
+.mood-divu .hero-buttons .btn-primary {
+  background: #f3dd9a;
+}
+.mood-divu .hero-buttons .btn-secondary {
+  background: #b3d1bc1a;
+  color: #e8ecdf;
+}
+.mood-divu .card-artwork-button,
+.mood-divu .rail-navigation .icon-button {
+  border-radius: 7px;
+}
+.mood-divu .rail-heading h2 {
+  color: #eee9d9;
+  font-weight: 700;
+}
+
+/* Divv: a pared-back, chrome-and-cobalt late-night premiere. */
+.mood-divv {
+  --profile-accent: #b4c5ee;
+  --profile-ink: #e9edf5;
+  background: #0e1015;
+}
+.mood-divv .hero {
+  background: #0b0e16;
+}
+.mood-divv .hero-shade {
+  background:
+    linear-gradient(90deg, #0b0e15f0 0%, #0b0e157d 38%, transparent 70%),
+    linear-gradient(0deg, #0e1015 0%, #0e101544 17%, transparent 43%);
+}
+.mood-divv .hero-original {
+  color: #b2bac9;
+  letter-spacing: 4px;
+}
+.mood-divv .hero-title {
+  color: #e9edf4;
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  font-size: clamp(100px, 10.9vw, 170px);
+  font-weight: 400;
+  letter-spacing: 0.018em;
+  line-height: 0.88;
+}
+.mood-divv .hero-title > em {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  color: #aab7d0;
+  font-size: 0.265em;
+  font-style: normal;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.225em;
+  margin: 17px 0 0 3px;
+  line-height: 1.25;
+}
+.mood-divv .birthday-pill {
+  color: #bfcae0;
+  border-color: #abbede4a;
+}
+.mood-divv .hero-description {
+  color: #a8b0be;
+}
+.mood-divv .hero-buttons .btn-secondary {
+  border: 1px solid #a8b8dc38;
+  background: #5e7fb00f;
+  border-radius: 2px;
+}
+.mood-divv .hero-buttons .btn-primary,
+.mood-divv .card-artwork-button,
+.mood-divv .rail-navigation .icon-button {
+  border-radius: 2px;
+}
+.mood-divv .rail-heading h2 {
+  color: #dce2ee;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+.mood-divv .poster-rank {
+  -webkit-text-stroke-color: #8292ae;
+  color: #0e1015;
+}
+.mood-divv .card-artwork-button > img[src*='/artwork/placeholders/'] {
+  filter: saturate(0.5);
+}
+
+@media (max-width: 760px) {
+  .browse-page .hero {
+    height: 74svh;
+    min-height: 610px;
+    max-height: 770px;
+  }
+  .browse-page .hero-content {
+    max-width: min(65vw, 540px);
+    padding-top: 150px;
+  }
+  .mood-divisha .hero-title {
+    font-size: 78px;
+  }
+  .mood-divu .hero-title {
+    font-size: 73px;
+  }
+  .mood-divv .hero-title {
+    font-size: 128px;
+  }
+  .mood-divv .movie-card-tall {
+    min-width: 180px;
+  }
+}
+@media (max-width: 520px) {
+  .browse-page .hero {
+    min-height: 630px;
+    height: 78svh;
+    max-height: 740px;
+  }
+  .browse-page .hero-content {
+    padding-top: 132px;
+    margin: 0 20px;
+    max-width: calc(100% - 40px);
+  }
+  .browse-page .hero-art img {
+    object-position: center;
+  }
+  .browse-page .hero-original {
+    font-size: 7px;
+    letter-spacing: 2.5px;
+    margin-bottom: 28px;
+  }
+  .browse-page .hero-title {
+    max-width: 100%;
+  }
+  .browse-page .hero-meta {
+    font-size: 9px;
+    gap: 12px;
+    margin-top: 23px;
+  }
+  .browse-page .birthday-pill {
+    font-size: 7px;
+    padding: 6px 7px;
+  }
+  .browse-page .hero-description {
+    max-width: 260px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 18px;
+  }
+  .browse-page .hero-buttons {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    max-width: none;
+    margin-top: 23px;
+  }
+  .browse-page .hero-buttons .btn {
+    min-height: 44px;
+    font-size: 11px;
+    padding: 11px 14px;
+    gap: 8px;
+  }
+  .browse-page .hero-buttons .btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .browse-page .browse-rails {
+    margin-top: -15px;
+  }
+  .browse-page .rail-heading h2 {
+    font-size: 17px;
+  }
+  .browse-page .site-footer {
+    margin-top: 15px;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+  .browse-page .site-footer > a,
+  .browse-page .site-footer > .footer-edition {
+    font-size: 9px;
+  }
+  .mood-divisha .hero-title {
+    font-size: clamp(56px, 16.3vw, 78px);
+  }
+  .mood-divisha .hero-shade {
+    background:
+      linear-gradient(90deg, #15120fcc, #15120f15),
+      linear-gradient(0deg, #141310 0%, #14131008 45%, transparent 80%);
+  }
+  .mood-divu .hero-title {
+    font-size: clamp(55px, 16vw, 76px);
+  }
+  .mood-divu .hero-title > em {
+    font-size: 1.04em;
+    margin-top: 5px;
+  }
+  .mood-divu .hero-shade {
+    background:
+      linear-gradient(90deg, #0e1c1ab3, #0e1c1a08),
+      linear-gradient(0deg, #101818 0%, #10181808 40%, transparent 78%);
+  }
+  .mood-divv .hero-title {
+    font-size: clamp(106px, 29vw, 144px);
+  }
+  .mood-divv .hero-title > em {
+    font-size: 0.24em;
+    letter-spacing: 0.19em;
+    margin-top: 14px;
+  }
+  .mood-divv .hero-shade {
+    background:
+      linear-gradient(90deg, #0b0e15b3, #0b0e1508),
+      linear-gradient(0deg, #0e1015 0%, #0e101508 45%, transparent 80%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mood-divu .hero-title > em {
+    transform: none;
+  }
+}

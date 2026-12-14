@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="room" cx="82%" cy="41%" r="64%"><stop stop-color="#303a51"/><stop offset=".46" stop-color="#151a27"/><stop offset="1" stop-color="#090a0c"/></radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fafbff"/><stop offset=".12" stop-color="#9099a2"/><stop offset=".28" stop-color="#eff4f7"/><stop offset=".4" stop-color="#a5adb4"/><stop offset=".44" stop-color="#2a3036"/><stop offset=".51" stop-color="#717a83"/><stop offset=".56" stop-color="#f3f7fa"/><stop offset=".7" stop-color="#747e87"/><stop offset=".88" stop-color="#242b32"/><stop offset="1" stop-color="#c2c8cc"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#cbd2d6"/><stop offset=".5" stop-color="#383e45"/><stop offset="1" stop-color="#b1bac2"/></linearGradient>
+    <linearGradient id="left"><stop stop-color="#090a0c"/><stop offset=".66" stop-color="#090a0c" stop-opacity="0"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset=".58" stop-color="#090a0c" stop-opacity="0"/><stop offset="1" stop-color="#090a0c"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eef5fc" stop-opacity=".6"/><stop offset="1" stop-color="#eff5fc" stop-opacity="0"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="grain"><feTurbulence baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#room)"/>
+  <path d="M1458-100H1548L1864 1080H1742Z" fill="url(#light)" opacity=".1"/>
+  <path d="M1805 0H1824L1900 840H1872Z" fill="#f5f7ff" opacity=".2" filter="url(#glow)"/>
+  <path d="M1040 946H1920M1121 0V890M1856 0V890" stroke="#a3aab0" opacity=".12"/>
+  <g transform="translate(100 0) skewX(-9)">
+    <text x="1065" y="851" font-family="Impact,Arial Black,Arial,sans-serif" font-size="855" font-weight="900" letter-spacing="-26" fill="#000" transform="translate(26 25)">20</text>
+    <text x="1065" y="851" font-family="Impact,Arial Black,Arial,sans-serif" font-size="855" font-weight="900" letter-spacing="-26" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.5">20</text>
+  </g>
+  <path d="M1073 918 1734 900 1919 925 1240 955Z" fill="#eef7ff" opacity=".06" filter="url(#glow)"/>
+  <g stroke="#e0e8ed" fill="none" opacity=".4"><path d="M1760 149h30m-15-15v30"/><circle cx="1845" cy="913" r="6" stroke-width="1"/></g>
+  <rect width="1920" height="1080" fill="url(#left)"/>
+  <rect width="1920" height="1080" fill="url(#floor)"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity=".021"/>
+</svg>

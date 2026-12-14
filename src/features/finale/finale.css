@@ -1,0 +1,419 @@
+.finale-page {
+  min-height: 100vh;
+  background: #090909;
+  color: #f5f0e9;
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+.finale-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 10%, #9b6e2a13, transparent 60%);
+  z-index: 1;
+}
+.finale-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 5%;
+}
+.finale-brand {
+  color: #e50914;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+.finale-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.finale-text-button {
+  border: 0;
+  background: none;
+  color: #aaa;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px;
+  cursor: pointer;
+}
+.finale-text-button:hover {
+  color: #fff;
+}
+.finale-text-button:focus-visible,
+.finale-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+.finale-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 50px 5% 100px;
+}
+.finale-kicker {
+  color: #ad9271;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 10px;
+  margin: 0 0 26px;
+}
+.finale-title {
+  font-size: clamp(58px, 10vw, 130px);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  margin: 0;
+}
+.finale-title em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: #c8ae86;
+}
+.finale-subtitle {
+  color: #898681;
+  line-height: 1.8;
+  max-width: 420px;
+  margin: 28px auto 0;
+  font-size: 14px;
+}
+.finale-line {
+  height: 50px;
+  width: 1px;
+  margin: 36px auto;
+  background: linear-gradient(#b89a6c80, transparent);
+}
+.finale-mosaic {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 9px;
+  margin: 45px 0 60px;
+  transform: rotate(-1.5deg);
+  position: relative;
+}
+.finale-mosaic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#09090944, transparent 30%, transparent 70%, #09090966);
+}
+.finale-mosaic-cell {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #171512;
+  border-radius: 2px;
+  position: relative;
+}
+.finale-mosaic-cell:nth-child(3n + 1) {
+  transform: translateY(13px);
+}
+.finale-mosaic-cell:nth-child(5n + 2) {
+  transform: translateY(-10px);
+}
+.finale-mosaic-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.65);
+  opacity: 0.8;
+}
+.finale-mosaic-cell.numbered {
+  display: grid;
+  place-content: center;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  color: #af967758;
+  background: linear-gradient(130deg, #211b16, #111);
+}
+.finale-mosaic-cell.numbered:nth-child(3n) {
+  background: linear-gradient(130deg, #2d1317, #151111);
+  color: #bd6c6c66;
+}
+.finale-dedication {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 30px 0 60px;
+}
+.finale-section-label {
+  font-size: 9px;
+  color: #a68e72;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  margin: 0 0 25px;
+}
+.finale-dedication blockquote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(25px, 3.5vw, 40px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #e4ddd4;
+  white-space: pre-line;
+}
+.finale-dedication-sign {
+  font-size: 12px;
+  color: #827b71;
+  margin: 25px 0 0;
+  letter-spacing: 0.06em;
+}
+.finale-credit-stage {
+  max-width: 670px;
+  margin: 0 auto;
+  border-top: 1px solid #a68e7225;
+  border-bottom: 1px solid #a68e7225;
+  padding: 45px 10px;
+}
+.finale-credits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.finale-credit {
+  font-size: 14px;
+  color: #aca59b;
+  display: flex;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: baseline;
+  text-align: left;
+}
+.finale-credit span:first-child {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: #5c554c;
+  font-variant-numeric: tabular-nums;
+}
+.finale-ending {
+  padding: 75px 0 10px;
+}
+.finale-ending h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+}
+.finale-ending > p {
+  color: #817a71;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 30px;
+}
+.finale-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.finale-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 14px 23px;
+  background: #e7dfd3;
+  border: 1px solid #e7dfd3;
+  color: #121110;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 44px;
+}
+.finale-button:hover {
+  background: #fff;
+}
+.finale-button.secondary {
+  background: transparent;
+  color: #b1a799;
+  border-color: #ffffff25;
+}
+.finale-button.secondary:hover {
+  border-color: #ffffff60;
+  color: #fff;
+}
+.finale-timeline {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ffffff08;
+  z-index: 30;
+}
+.finale-timeline-progress {
+  height: 100%;
+  background: #b1936c;
+  transition: width 0.8s linear;
+}
+.finale-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.finale-particle {
+  position: absolute;
+  top: -20px;
+  width: 3px;
+  height: 7px;
+  background: #cfb17b;
+  opacity: 0;
+  animation: finale-fall 5s ease-out forwards;
+}
+.finale-note {
+  margin: 55px 0 0;
+  color: #4f4942;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.finale-automatic .finale-content {
+  padding-top: 4vh;
+}
+.finale-automatic .finale-mosaic {
+  max-width: 780px;
+  margin: 30px auto;
+}
+.finale-automatic .finale-dedication {
+  padding-top: 3vh;
+}
+.finale-automatic .finale-credit-stage {
+  margin-top: 3vh;
+}
+.finale-automatic .finale-ending {
+  padding-top: 5vh;
+}
+.finale-scene {
+  animation: finale-enter 0.9s ease both;
+}
+.finale-automatic .finale-scene {
+  min-height: calc(100vh - 230px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.finale-automatic .finale-mosaic-scene {
+  display: block;
+  padding-top: 5vh;
+}
+.finale-automatic .finale-mosaic {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.finale-scenes-accessible {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@keyframes finale-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes finale-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(60px, 100vh, 0) rotate(400deg);
+  }
+}
+@media (max-width: 700px) {
+  .finale-nav {
+    padding: 15px 5%;
+  }
+  .finale-brand {
+    font-size: 20px;
+  }
+  .finale-nav-actions {
+    gap: 10px;
+  }
+  .finale-content {
+    padding-top: 40px;
+  }
+  .finale-mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .finale-automatic .finale-mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-height: 330px;
+    overflow: hidden;
+  }
+  .finale-mosaic-cell.numbered {
+    font-size: 27px;
+  }
+  .finale-title {
+    font-size: clamp(55px, 13vw, 90px);
+  }
+  .finale-credits {
+    gap: 14px 20px;
+  }
+  .finale-credit {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .finale-credit-stage {
+    padding: 30px 0;
+  }
+  .finale-dedication {
+    padding-bottom: 40px;
+  }
+  .finale-automatic .finale-scene {
+    min-height: calc(100dvh - 190px);
+  }
+  .finale-automatic .finale-mosaic-scene {
+    padding-top: 4vh;
+  }
+  .finale-ending {
+    padding-top: 55px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .finale-mosaic {
+    transform: none;
+  }
+  .finale-mosaic-cell {
+    transform: none !important;
+  }
+  .finale-particles {
+    display: none;
+  }
+}

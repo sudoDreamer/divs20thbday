@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1400" viewBox="0 0 900 1400">
+  <defs>
+    <radialGradient id="room" cx="95%" cy="57%" r="87%"><stop stop-color="#693b29"/><stop offset=".48" stop-color="#2c1917"/><stop offset="1" stop-color="#100f10"/></radialGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ad75"/><stop offset=".25" stop-color="#f3dbb2"/><stop offset=".46" stop-color="#95623e"/><stop offset=".63" stop-color="#d5ae7b"/><stop offset="1" stop-color="#3d251b"/></linearGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#100f10"/><stop offset=".34" stop-color="#100f10" stop-opacity=".25"/><stop offset=".78" stop-color="#100f10" stop-opacity="0"/><stop offset="1" stop-color="#100f10"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="35"/></filter>
+    <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="900" height="1400" fill="url(#room)"/>
+  <path d="M724-100 1120-100 772 1350 461 1350Z" fill="#eac493" opacity=".055"/>
+  <ellipse cx="690" cy="1200" rx="340" ry="70" fill="#000" filter="url(#soft)" opacity=".45"/>
+  <g transform="rotate(-10 650 950)">
+    <text x="205" y="1190" font-family="Georgia,Times New Roman,serif" font-size="770" font-style="italic" letter-spacing="-104" fill="#120907" transform="translate(13 16)">20</text>
+    <text x="205" y="1190" font-family="Georgia,Times New Roman,serif" font-size="770" font-style="italic" letter-spacing="-104" fill="url(#bronze)">20</text>
+  </g>
+  <path d="M215 1260C450 1290 761 1268 962 1139" stroke="#d6ab79" fill="none" opacity=".19"/>
+  <rect width="900" height="1400" fill="url(#veil)"/>
+  <rect width="900" height="1400" filter="url(#grain)" opacity=".022"/>
+</svg>

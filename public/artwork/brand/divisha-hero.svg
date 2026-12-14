@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="room" cx="76%" cy="37%" r="66%"><stop stop-color="#6d3529"/><stop offset=".44" stop-color="#301a18"/><stop offset="1" stop-color="#100f10"/></radialGradient>
+    <radialGradient id="light" cx="50%" cy="0%" r="88%"><stop stop-color="#f6dcaa" stop-opacity=".5"/><stop offset=".5" stop-color="#e2a267" stop-opacity=".08"/><stop offset="1" stop-color="#7b3b29" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76513a"/><stop offset=".18" stop-color="#ebcf9f"/><stop offset=".34" stop-color="#b88b59"/><stop offset=".48" stop-color="#f6dfb8"/><stop offset=".6" stop-color="#815237"/><stop offset=".78" stop-color="#cda572"/><stop offset="1" stop-color="#382019"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#95623c"/><stop offset=".5" stop-color="#edd6ac"/><stop offset="1" stop-color="#503021"/></linearGradient>
+    <linearGradient id="left"><stop stop-color="#100f10"/><stop offset=".62" stop-color="#100f10" stop-opacity="0"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#100f10" stop-opacity="0"/><stop offset="1" stop-color="#100f10"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#room)"/>
+  <path d="M1208-80 1840-80 1622 1020 1120 1020Z" fill="url(#light)"/>
+  <ellipse cx="1470" cy="915" rx="450" ry="66" fill="#000" opacity=".5" filter="url(#soft)"/>
+  <g transform="translate(50 -10) rotate(-8 1440 540)">
+    <text x="1008" y="850" font-family="Georgia,Times New Roman,serif" font-size="810" font-style="italic" letter-spacing="-103" fill="#160c09" stroke="#160c09" stroke-width="5" transform="translate(22 23)">20</text>
+    <text x="1008" y="850" font-family="Georgia,Times New Roman,serif" font-size="810" font-style="italic" letter-spacing="-103" fill="url(#bronze)" stroke="url(#edge)" stroke-width="1">20</text>
+  </g>
+  <g fill="none" stroke="#d6ab79">
+    <path d="M1075 940C1195 965 1590 968 1858 843" stroke-width="1" opacity=".24"/>
+    <path d="M1060 952C1202 988 1614 973 1877 854" opacity=".1"/>
+    <path d="M1462 0C1455 177 1650 240 1920 186" opacity=".1"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#left)"/>
+  <rect width="1920" height="1080" fill="url(#floor)"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity=".025"/>
+</svg>
