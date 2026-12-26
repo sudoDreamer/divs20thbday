@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, Check, ChevronDown, Gift, History, LogOut, Search, Settings, X } from 'lucide-react';
+import {
+  Bell,
+  Check,
+  ChevronDown,
+  Code2,
+  Gift,
+  History,
+  LogOut,
+  Search,
+  Settings,
+  X,
+} from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useApp } from '../app/AppContext';
 import { pauseAllMedia } from '../lib/media';
@@ -117,6 +128,12 @@ export default function Header() {
                   </button>
                 ))}
                 <hr />
+                {import.meta.env.MODE !== 'hosted' && (
+                  <Link to="/admin">
+                    <Code2 size={17} />
+                    Developer Studio
+                  </Link>
+                )}
                 <button
                   onClick={() => {
                     setSettings(true);

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Pencil } from 'lucide-react';
+import { Code2, Pencil } from 'lucide-react';
 import { useApp } from '../../app/AppContext';
 import type { ProfileId } from '../../lib/types';
 import Brand from '../../components/Brand';
@@ -72,11 +72,22 @@ export default function ProfilesPage() {
               </motion.button>
             );
           })}
+          {import.meta.env.MODE !== 'hosted' && (
+            <button className="profile-choice developer-profile" onClick={() => navigate('/admin')}>
+              <span className="profile-avatar developer-avatar">
+                <Code2 size={48} strokeWidth={1.3} />
+              </span>
+              <span className="profile-name">Developer</span>
+            </button>
+          )}
         </div>
         <button className="manage-button" onClick={() => setSettings(true)}>
           <Pencil size={14} />
           Manage Profiles
         </button>
+        <Link className="replay-intro" to="/?replay=1">
+          Replay intro
+        </Link>
       </motion.main>
       <AnimatePresence>
         {settings && <ProfileSettings open={settings} onOpenChange={setSettings} />}

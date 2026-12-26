@@ -1,7 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { createRequire } from 'node:module';
 import { createReadStream } from 'node:fs';
 import {
   ROOT,
@@ -14,8 +13,7 @@ import {
   run,
 } from './media-lib.mjs';
 
-const require = createRequire(import.meta.url);
-const sharp = require('sharp');
+import { openPhoto } from './open-photo.mjs';
 
 export async function prepareShared() {
   const base = path.join(ROOT, 'media-inbox/shared');
@@ -36,7 +34,9 @@ export async function prepareShared() {
     const destination = path.join(ROOT, 'public', relative);
     if (!(await exists(destination))) {
       await fs.mkdir(path.dirname(destination), { recursive: true });
-      await sharp(source)
+      await (
+        await openPhoto(source)
+      )
         .rotate()
         .resize(width, height, { fit: 'contain', background: '#101014' })
         .webp({ quality: 88 })

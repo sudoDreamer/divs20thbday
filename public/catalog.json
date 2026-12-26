@@ -2,22 +2,340 @@
   "movies": [
     {
       "id": "person-01",
-      "contributorName": "Person 01",
-      "relationship": "",
-      "aliases": [],
+      "contributorName": "Anvi",
+      "relationship": "Best Friend",
+      "aliases": [
+        "meethu"
+      ],
       "movieTitle": "Birthday Original 01",
       "synopsis": "A little laughter, a few memories, and a birthday wish made just for Divisha. This premiere is on its way.",
-      "tags": [],
+      "tags": [
+        "friends"
+      ],
       "displayOrder": 1,
-      "status": "pending",
-      "revision": "placeholder",
-      "poster": "/artwork/placeholders/person-01.svg",
-      "backdrop": "/artwork/placeholders/person-01.svg",
-      "tallPoster": "/artwork/placeholders/person-01-tall.svg",
-      "duration": 0,
-      "sources": {},
-      "photos": [],
-      "chapters": []
+      "status": "ready",
+      "revision": "0d8a80917987",
+      "poster": "/media/generated/person-01/0d8a80917987/poster.webp",
+      "backdrop": "/media/generated/person-01/0d8a80917987/backdrop.webp",
+      "tallPoster": "/media/generated/person-01/0d8a80917987/poster-tall.webp",
+      "duration": 554.789,
+      "sources": {
+        "720": "/media/generated/person-01/0d8a80917987/watch-720.mp4",
+        "1080": "/media/generated/person-01/0d8a80917987/watch-1080.mp4"
+      },
+      "preview": "/media/generated/person-01/0d8a80917987/preview.mp4",
+      "photos": [
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/01.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/01-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/02.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/02-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/03.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/03-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/04.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/04-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/05.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/05-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/06.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/06-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/07.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/07-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/08.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/08-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/09.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/09-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/10.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/10-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/11.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/11-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/12.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/12-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/13.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/13-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/14.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/14-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/15.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/15-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/16.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/16-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/17.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/17-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/18.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/18-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/19.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/19-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/20.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/20-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/media/generated/person-01/0d8a80917987/photos/21.webp",
+          "thumbnail": "/media/generated/person-01/0d8a80917987/photos/21-thumb.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "chapters": [
+        {
+          "id": "clip-1",
+          "title": "Birthday wish · Part 1",
+          "type": "clip",
+          "start": 0,
+          "end": 125.3
+        },
+        {
+          "id": "clip-2",
+          "title": "Birthday wish · Part 2",
+          "type": "clip",
+          "start": 125.3,
+          "end": 245.767
+        },
+        {
+          "id": "photo-1",
+          "title": "Memory 1",
+          "type": "photo",
+          "photoIndex": 0,
+          "start": 245.767,
+          "end": 260.767
+        },
+        {
+          "id": "photo-2",
+          "title": "Memory 2",
+          "type": "photo",
+          "photoIndex": 1,
+          "start": 260.467,
+          "end": 275.467
+        },
+        {
+          "id": "photo-3",
+          "title": "Memory 3",
+          "type": "photo",
+          "photoIndex": 2,
+          "start": 275.167,
+          "end": 290.167
+        },
+        {
+          "id": "photo-4",
+          "title": "Memory 4",
+          "type": "photo",
+          "photoIndex": 3,
+          "start": 289.86699999999996,
+          "end": 304.86699999999996
+        },
+        {
+          "id": "photo-5",
+          "title": "Memory 5",
+          "type": "photo",
+          "photoIndex": 4,
+          "start": 304.567,
+          "end": 319.567
+        },
+        {
+          "id": "photo-6",
+          "title": "Memory 6",
+          "type": "photo",
+          "photoIndex": 5,
+          "start": 319.267,
+          "end": 334.267
+        },
+        {
+          "id": "photo-7",
+          "title": "Memory 7",
+          "type": "photo",
+          "photoIndex": 6,
+          "start": 333.967,
+          "end": 348.967
+        },
+        {
+          "id": "photo-8",
+          "title": "Memory 8",
+          "type": "photo",
+          "photoIndex": 7,
+          "start": 348.667,
+          "end": 363.667
+        },
+        {
+          "id": "photo-9",
+          "title": "Memory 9",
+          "type": "photo",
+          "photoIndex": 8,
+          "start": 363.36699999999996,
+          "end": 378.36699999999996
+        },
+        {
+          "id": "photo-10",
+          "title": "Memory 10",
+          "type": "photo",
+          "photoIndex": 9,
+          "start": 378.067,
+          "end": 393.067
+        },
+        {
+          "id": "photo-11",
+          "title": "Memory 11",
+          "type": "photo",
+          "photoIndex": 10,
+          "start": 392.767,
+          "end": 407.767
+        },
+        {
+          "id": "photo-12",
+          "title": "Memory 12",
+          "type": "photo",
+          "photoIndex": 11,
+          "start": 407.467,
+          "end": 422.467
+        },
+        {
+          "id": "photo-13",
+          "title": "Memory 13",
+          "type": "photo",
+          "photoIndex": 12,
+          "start": 422.167,
+          "end": 437.167
+        },
+        {
+          "id": "photo-14",
+          "title": "Memory 14",
+          "type": "photo",
+          "photoIndex": 13,
+          "start": 436.86699999999996,
+          "end": 451.86699999999996
+        },
+        {
+          "id": "photo-15",
+          "title": "Memory 15",
+          "type": "photo",
+          "photoIndex": 14,
+          "start": 451.567,
+          "end": 466.567
+        },
+        {
+          "id": "photo-16",
+          "title": "Memory 16",
+          "type": "photo",
+          "photoIndex": 15,
+          "start": 466.267,
+          "end": 481.267
+        },
+        {
+          "id": "photo-17",
+          "title": "Memory 17",
+          "type": "photo",
+          "photoIndex": 16,
+          "start": 480.967,
+          "end": 495.967
+        },
+        {
+          "id": "photo-18",
+          "title": "Memory 18",
+          "type": "photo",
+          "photoIndex": 17,
+          "start": 495.667,
+          "end": 510.667
+        },
+        {
+          "id": "photo-19",
+          "title": "Memory 19",
+          "type": "photo",
+          "photoIndex": 18,
+          "start": 510.36699999999996,
+          "end": 525.367
+        },
+        {
+          "id": "photo-20",
+          "title": "Memory 20",
+          "type": "photo",
+          "photoIndex": 19,
+          "start": 525.067,
+          "end": 540.067
+        },
+        {
+          "id": "photo-21",
+          "title": "Memory 21",
+          "type": "photo",
+          "photoIndex": 20,
+          "start": 539.767,
+          "end": 554.767
+        }
+      ]
     },
     {
       "id": "person-02",

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+/dist-hosted/
 .vite/
 coverage/
 test-results/
@@ -15,5 +16,7 @@ media-inbox/**/*
 !media-inbox/**/*.json
 .media-work/
 .cache/
+.admin-trash/
+.admin-uploads/
 public/media/shared/
 *.log

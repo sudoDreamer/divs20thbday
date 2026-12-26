@@ -17,6 +17,7 @@ import {
   validateVtt,
 } from './media-lib.mjs';
 import { prepareShared } from './prepare-shared.mjs';
+import { openPhoto } from './open-photo.mjs';
 
 const require = createRequire(import.meta.url);
 const sharp = require('sharp');
@@ -81,21 +82,25 @@ const pending = (person) => ({
   chapters: [],
 });
 
-async function picture(input, destination, width, height, temporary) {
-  let source = input;
+async function pictureSource(input, temporary) {
+  const source = await openPhoto(input);
   try {
-    await sharp(source).metadata();
+    await source.metadata();
+    return source;
   } catch {
-    const intermediate = path.join(temporary, `decoded-${path.basename(destination)}.png`);
+    const intermediate = path.join(temporary, 'decoded-photo.png');
     await run(ffmpeg, ['-y', '-v', 'error', '-i', input, '-frames:v', '1', intermediate]);
-    source = intermediate;
+    return sharp(intermediate);
   }
-  await sharp(source)
+}
+
+function renderPicture(source, destination, width, height) {
+  return source
+    .clone()
     .rotate()
     .resize(width, height, { fit: 'contain', background: '#09090c' })
     .webp({ quality: 85 })
     .toFile(destination);
-  return sharp(destination).metadata();
 }
 
 async function prepare(person, inbox, revision) {
@@ -162,8 +167,9 @@ async function prepare(person, inbox, revision) {
     for (const [index, photo] of inbox.photos.entries()) {
       const id = String(index + 1).padStart(2, '0');
       const full = path.join(photoDirectory, `${id}.webp`);
-      const dimensions = await picture(photo, full, 1920, 1080, temporary);
-      await picture(photo, path.join(photoDirectory, `${id}-thumb.webp`), 480, 270, temporary);
+      const source = await pictureSource(photo, temporary);
+      const dimensions = await renderPicture(source, full, 1920, 1080);
+      await renderPicture(source, path.join(photoDirectory, `${id}-thumb.webp`), 480, 270);
       const canvas = path.join(temporary, `photo-${id}.png`);
       await sharp(full).png().toFile(canvas);
       canvasFiles.push(canvas);
@@ -317,21 +323,10 @@ async function prepare(person, inbox, revision) {
         '1',
         extracted,
       ]);
-    await picture(artwork ?? extracted, path.join(temporary, 'poster.webp'), 1280, 720, temporary);
-    await picture(
-      artwork ?? extracted,
-      path.join(temporary, 'backdrop.webp'),
-      1920,
-      1080,
-      temporary,
-    );
-    await picture(
-      artwork ?? extracted,
-      path.join(temporary, 'poster-tall.webp'),
-      600,
-      900,
-      temporary,
-    );
+    const cover = await pictureSource(artwork ?? extracted, temporary);
+    await renderPicture(cover, path.join(temporary, 'poster.webp'), 1280, 720);
+    await renderPicture(cover, path.join(temporary, 'backdrop.webp'), 1920, 1080);
+    await renderPicture(cover, path.join(temporary, 'poster-tall.webp'), 600, 900);
     let captions;
     if (inbox.captions.length) {
       const vtt = await fs.readFile(inbox.captions[0], 'utf8');
@@ -464,7 +459,6 @@ for (const person of people) {
 }
 catalog.sort((a, b) => a.displayOrder - b.displayOrder);
 await writeJson(path.join(ROOT, 'src/generated/catalog.json'), { movies: catalog });
-await writeJson(path.join(ROOT, 'public/catalog.json'), { movies: catalog });
 try {
   await prepareShared();
 } catch (error) {

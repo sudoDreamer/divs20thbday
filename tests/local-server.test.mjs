@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
@@ -28,13 +28,20 @@ test('range parser handles seek, tail, open-ended, and invalid ranges', () => {
 
 test('local HTTP server provides correct media seeking and route fallback', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'birthday-server-'));
-  const server = createLocalServer({ root });
+  const server = createLocalServer({ root, projectRoot: root });
   try {
     await writeFile(path.join(root, 'index.html'), '<html>birthday</html>');
     await writeFile(path.join(root, 'sample.mp4'), '0123456789');
+    await mkdir(path.join(root, 'public'));
+    await mkdir(path.join(root, 'src/generated'), { recursive: true });
+    await writeFile(path.join(root, 'public/catalog.json'), '{"source":"old"}');
+    await writeFile(path.join(root, 'src/generated/catalog.json'), '{"source":"live"}');
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     const base = `http://127.0.0.1:${server.address().port}`;
+    const catalog = await fetch(`${base}/catalog.json`);
+    assert.equal(catalog.status, 200);
+    assert.deepEqual(await catalog.json(), { source: 'live' });
     const range = await fetch(`${base}/sample.mp4`, { headers: { Range: 'bytes=3-6' } });
     assert.equal(range.status, 206);
     assert.equal(range.headers.get('content-range'), 'bytes 3-6/10');

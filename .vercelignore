@@ -1,8 +1,13 @@
 media-inbox/
-public/media/generated/
-public/media/shared/
+public/media/
+public/catalog.json
+dist/
+dist-hosted/
 .media-work/
 .cache/
+.admin-trash/
+.admin-uploads/
+StartBirthday.bat
 test-results/
 playwright-report/
 tests/

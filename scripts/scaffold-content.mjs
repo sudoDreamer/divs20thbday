@@ -222,7 +222,6 @@ const movies = people.map(
     },
 );
 await writeJson(path.join(ROOT, 'src/generated/catalog.json'), { movies });
-await writeJson(path.join(ROOT, 'public/catalog.json'), { movies });
 console.log(
   `Scaffold ready: ${people.length} contributor folders, posters, shared folders, and catalog. Existing content and originals preserved.`,
 );

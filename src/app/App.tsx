@@ -14,6 +14,8 @@ import TitlePage from '../features/title-details/TitlePage';
 const PlayerPage = lazy(() => import('../features/player/PlayerPage'));
 const GalleryPage = lazy(() => import('../features/gallery/GalleryPage'));
 const FinalePage = lazy(() => import('../features/finale/FinalePage'));
+const AdminPage =
+  import.meta.env.MODE === 'hosted' ? null : lazy(() => import('../features/admin/AdminPage'));
 
 function RequireProfile({ children }: { children: ReactNode }) {
   const { activeProfile } = useApp();
@@ -126,6 +128,7 @@ export default function App() {
           <Routes location={shown}>
             <Route path="/" element={<IntroPage />} />
             <Route path="/profiles" element={<ProfilesPage />} />
+            {AdminPage && <Route path="/admin" element={<AdminPage />} />}
             <Route
               path="/browse"
               element={

@@ -62,7 +62,7 @@ function parseMovies(input: unknown) {
     throw new Error('Contributor IDs must be unique.');
   return parsed.movies.sort((a, b) => a.displayOrder - b.displayOrder);
 }
-const hostedMode = import.meta.env.VITE_MEDIA_MODE === 'hosted';
+const hostedMode = import.meta.env.MODE === 'hosted';
 const defaultProfiles = (hostedMode ? hostedProfiles : rawProfiles) as Profile[];
 const defaultSite = (hostedMode ? hostedSite : rawSite) as SiteConfig;
 type AppValue = {
@@ -77,6 +77,7 @@ type AppValue = {
   toggleLiked: (id: string) => void;
   saveProgress: (id: string, progress: Progress) => void;
   clearProgress: () => void;
+  refreshCatalog: () => Promise<void>;
 };
 const AppContext = createContext<AppValue | null>(null);
 export function AppProvider({ children }: PropsWithChildren) {
@@ -88,18 +89,35 @@ export function AppProvider({ children }: PropsWithChildren) {
   );
   const [profiles, setProfiles] = useState<Profile[]>(defaultProfiles);
   const [site, setSite] = useState<SiteConfig>(defaultSite);
+  const refreshCatalog = useCallback(async () => {
+    const response = await fetch(hostedMode ? '/catalog-hosted.json' : '/catalog.json', {
+      cache: 'no-store',
+    });
+    if (!response.ok) throw new Error('The collection could not be refreshed.');
+    setMovies(parseMovies(await response.json()));
+  }, []);
+  useEffect(() => {
+    const refresh = () => {
+      if (!document.hidden) void refreshCatalog().catch(() => {});
+    };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [refreshCatalog]);
   useEffect(() => {
     persistUserState(user);
   }, [user]);
   useEffect(() => {
     const controller = new AbortController();
-    const hosted = import.meta.env.VITE_MEDIA_MODE === 'hosted';
     const read = (path: string) =>
       fetch(path, { cache: 'no-store', signal: controller.signal }).then((response) => {
         if (!response.ok) throw new Error('Content unavailable');
         return response.json();
       });
-    if (hosted) {
+    if (hostedMode) {
       Promise.all([
         read('/catalog-hosted.json'),
         read('/profiles-hosted.json'),
@@ -237,6 +255,7 @@ export function AppProvider({ children }: PropsWithChildren) {
       toggleLiked,
       saveProgress,
       clearProgress,
+      refreshCatalog,
     }),
     [
       movies,
@@ -250,6 +269,7 @@ export function AppProvider({ children }: PropsWithChildren) {
       toggleLiked,
       saveProgress,
       clearProgress,
+      refreshCatalog,
     ],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

@@ -6,7 +6,9 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { existsSync, createReadStream } from 'node:fs';
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const ROOT = process.env.MEDIA_PROJECT_ROOT
+  ? path.resolve(process.env.MEDIA_PROJECT_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const VIDEO_EXTENSIONS = new Set(['.mp4', '.mov', '.m4v', '.webm', '.mkv', '.avi']);
 export const PHOTO_EXTENSIONS = new Set([
   '.jpg',

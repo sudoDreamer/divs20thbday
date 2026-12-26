@@ -1,4 +1,94 @@
 /* A shared streaming layout, with a different art direction for each profile. */
+.intro-ready .intro-wordmark {
+  animation: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.intro-ready .intro-lights {
+  animation: none;
+  opacity: 0;
+}
+.intro-playing .intro-wordmark {
+  animation-duration: 2.2s;
+}
+.intro-playing .intro-lights {
+  animation-duration: 2.2s;
+}
+.intro-enter {
+  margin-top: 38px;
+  min-width: 126px;
+  position: relative;
+  z-index: 1;
+}
+.intro-skip {
+  min-height: 44px;
+}
+.intro-audio-toggle {
+  position: absolute;
+  bottom: 38px;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  color: #ddd;
+  background: #1119;
+  border: 1px solid #555;
+  font-size: 12px;
+}
+.intro-audio-status {
+  position: absolute;
+  bottom: 110px;
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  color: #aaa;
+  font-size: 11px;
+}
+.replay-intro {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  margin: 18px auto 0;
+  padding: 8px 12px;
+  color: #777;
+  font-size: 10px;
+}
+.replay-intro:hover {
+  color: #fff;
+}
+.developer-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #34383e, #16191e);
+  color: #a8b0bd;
+}
+@media (max-width: 700px) {
+  .profile-options {
+    display: grid;
+    grid-template-columns: repeat(2, 116px);
+    column-gap: 28px;
+    row-gap: 27px;
+  }
+  .profile-choice {
+    width: 116px;
+  }
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+  .profiles-page {
+    padding-top: 110px;
+    padding-bottom: 65px;
+  }
+  .profile-picker {
+    margin-top: 0;
+  }
+}
 .profile-experience {
   min-height: 100dvh;
 }

@@ -3,6 +3,9 @@ import { createReadStream } from 'node:fs';
 import { stat, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createAdminApi } from './admin-api.mjs';
+
+const PROJECT_ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -60,11 +63,31 @@ function within(root, target) {
 
 export function createLocalServer({
   root = fileURLToPath(new URL('../dist/', import.meta.url)),
+  projectRoot = PROJECT_ROOT,
+  admin = true,
 } = {}) {
   const absoluteRoot = path.resolve(root);
-  return createServer(async (request, response) => {
+  const publicRoot = path.resolve(projectRoot, 'public');
+  const generatedRoot = path.resolve(projectRoot, 'src/generated');
+  const adminApi = admin ? createAdminApi({ projectRoot: path.resolve(projectRoot) }) : null;
+  const server = createServer(async (request, response) => {
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    if (request.url?.split('?')[0].startsWith('/api/admin')) {
+      if (!adminApi) {
+        response
+          .writeHead(404, { 'Content-Type': 'application/json' })
+          .end(JSON.stringify({ error: 'Developer tools are unavailable on this server.' }));
+        return;
+      }
+      try {
+        if (await adminApi.handle(request, response)) return;
+      } catch {
+        if (!response.headersSent) response.writeHead(500, { 'Content-Type': 'application/json' });
+        response.end(JSON.stringify({ error: 'The local studio request could not be completed.' }));
+        return;
+      }
+    }
     if (!['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(405, { Allow: 'GET, HEAD' }).end('Method not allowed');
       return;
@@ -84,8 +107,12 @@ export function createLocalServer({
       response.writeHead(403).end('Forbidden');
       return;
     }
-    let filename = path.resolve(absoluteRoot, `.${pathname === '/' ? '/index.html' : pathname}`);
-    if (!within(absoluteRoot, filename)) {
+    const catalog = pathname === '/catalog.json';
+    const media = pathname.startsWith('/media/');
+    const live = catalog || media;
+    const servingRoot = catalog ? generatedRoot : media ? publicRoot : absoluteRoot;
+    let filename = path.resolve(servingRoot, `.${pathname === '/' ? '/index.html' : pathname}`);
+    if (!within(servingRoot, filename)) {
       response.writeHead(403).end('Forbidden');
       return;
     }
@@ -96,7 +123,7 @@ export function createLocalServer({
         if (!info.isFile()) throw new Error('Not a file');
       } catch {
         // A missing asset is a real 404; only browser document routes receive the SPA.
-        if (!path.extname(pathname) && request.headers.accept?.includes('text/html')) {
+        if (!live && !path.extname(pathname) && request.headers.accept?.includes('text/html')) {
           filename = path.join(absoluteRoot, 'index.html');
           info = await stat(filename);
         } else {
@@ -104,7 +131,7 @@ export function createLocalServer({
           return;
         }
       }
-      const [realRoot, realFile] = await Promise.all([realpath(absoluteRoot), realpath(filename)]);
+      const [realRoot, realFile] = await Promise.all([realpath(servingRoot), realpath(filename)]);
       if (!within(realRoot, realFile)) {
         response.writeHead(403).end('Forbidden');
         return;
@@ -152,6 +179,10 @@ export function createLocalServer({
       );
     }
   });
+  server.on('close', () => {
+    void adminApi?.close();
+  });
+  return server;
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
@@ -167,4 +198,10 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
       `Birthday originals are ready at http://${host}:${port}\nKeep this terminal open. Press Ctrl+C to stop.`,
     ),
   );
+  const shutdown = () => {
+    server.closeAllConnections();
+    server.close();
+  };
+  process.once('SIGINT', shutdown);
+  process.once('SIGTERM', shutdown);
 }

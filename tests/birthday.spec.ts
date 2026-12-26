@@ -59,13 +59,37 @@ test('opening reveal can be skipped and stays skipped in the same session', asyn
   await page.goto('/');
   await expect(page).toHaveURL(/\/profiles$/);
   expect(await page.evaluate(() => sessionStorage.getItem('birthday:intro'))).toBe('seen');
+  await page.goto('/?replay=1');
+  await expect(page.getByRole('button', { name: /^Enter/i })).toBeVisible();
+  await page.evaluate(() => {
+    const original = HTMLMediaElement.prototype.play;
+    const state = window as Window & { introPlayback?: string };
+    state.introPlayback = 'idle';
+    HTMLMediaElement.prototype.play = function () {
+      const result = original.call(this);
+      void result.then(
+        () => {
+          state.introPlayback = 'playing';
+        },
+        () => {
+          state.introPlayback = 'blocked';
+        },
+      );
+      return result;
+    };
+  });
+  await page.getByRole('button', { name: /^Enter/i }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as Window & { introPlayback?: string }).introPlayback))
+    .toBe('playing');
+  await expect(page).toHaveURL(/\/profiles$/);
 });
 
 test('three profiles open the complete birthday collection', async ({ page }, testInfo) => {
   await seed(page, null);
   await page.goto('/profiles');
   await expect(page.getByRole('heading', { name: 'Who’s watching?' })).toBeVisible();
-  await expect(page.locator('.profile-choice')).toHaveCount(3);
+  await expect(page.locator('.profile-choice')).toHaveCount(4);
   await expect
     .poll(() =>
       page

@@ -2,6 +2,21 @@
 
 The website starts with 20 intentional placeholders. Nothing is broken or missing from the app: the movies become playable after you add clips and prepare them.
 
+## Upload and edit in the website
+
+Start the local server with **StartBirthday.bat** and open [Developer](http://127.0.0.1:5173/admin), also available from the profile picker.
+
+- Select a contributor and fill in their name, movie title, relationship, and optional synopsis. Select **Save changes**.
+- Select **Upload videos** or **Upload photos** to choose files from your computer. Add an optional poster with **Upload cover**. Filenames receive ordering prefixes automatically.
+- Select **Prepare movie** after the uploads finish. Keep the server running while its background status updates. A failed preparation keeps any previous successful movie available.
+- Open the viewing site when preparation completes. The saved names, titles, and prepared movie are served immediately; no JSON editing or commands are needed for this workflow.
+
+The server stores edits in the project's contributor metadata and originals in the matching `media-inbox/people/person-XX/` folders. The Developer page is local to this computer. Opening a static preview or the later public viewing site does not grant upload access to the project filesystem.
+
+Files play in upload order. The **Remove** control archives the selected upload in `.admin-trash/`, and replacing a cover archives the old cover. Run **Prepare movie** again after changing the media list; the previous prepared movie stays available until a new version succeeds.
+
+The sections below describe the optional manual workflow and advanced media settings.
+
 ## 1. Pick a permanent contributor slot
 
 Use `media-inbox/people/person-01` through `person-20`. Keep these folder IDs even when you know the contributor's name. Each slot contains:
@@ -33,7 +48,7 @@ person-01/
 
 Every video and photo needs a numeric prefix of at least two digits followed by `-`, `_`, or a space. Use unique numbers within each folder. Videos always play first; photos follow in their own numeric order. The checker flags duplicate or absent prefixes instead of guessing.
 
-Video inputs: MP4, MOV, M4V, WebM, MKV, AVI. Photo inputs: JPEG, PNG, WebP, AVIF, TIFF, HEIC/HEIF when your installed image/video decoders support them. If a phone format cannot be decoded, export it as a JPEG or H.264 MP4 and keep the original as a separate backup. Never rename an extension to try to convert a file.
+Video inputs: MP4, MOV, M4V, WebM, MKV, AVI. Photo inputs: JPEG, PNG, WebP, AVIF, TIFF, HEIC/HEIF. Studio decodes HEIC photos locally and keeps the originals in the inbox. If a phone file cannot be decoded, try a fresh copy or export it as a JPEG or H.264 MP4.
 
 No photos is valid: the movie simply ends after the clips. Photos without a video leave the title pending.
 
@@ -169,19 +184,25 @@ On PowerShell, `npm.cmd run test:media` is the equivalent if script execution bl
 
 This check creates short synthetic audio/video clips and photos in the empty `person-20` slot, verifies trimming, both qualities, photo chapters, muted previews, repeat preparation, and safe failure handling, then restores the original catalogs and removes its fixtures. It refuses to run when that slot already contains media. Close other media-preparation commands while it runs.
 
-## 7. Later: host on Vercel
+## 7. Publish to Vercel
 
-Hosting is not required for the local reveal. When ready:
+In Developer Studio, save your edits, prepare changed movies and click **Publish to Vercel**. The panel shows progress and the production link. Each publish uses the latest prepared revisions. Movies that have never been prepared remain pending. The local server only needs to stay open while the publish is running.
 
-1. Create a public Vercel Blob store for the prepared movies.
-2. Provide upload credentials in the terminal environment, never in a `VITE_` variable or committed file.
-3. Inspect `npm run media:publish -- --dry-run`.
-4. Run `npm run media:publish` to upload immutable media objects and generate the hosted catalog, site, and profile configuration files.
-5. Configure `VITE_MEDIA_MODE=hosted` for the Vercel frontend build.
-6. Build and deploy the frontend; keep the original local catalog/media for offline use.
-7. Verify the hosted videos seek correctly and direct title/player links refresh correctly.
+### Reconnect on a new computer
 
-The publishing map is cached locally in `.cache/blob-map.json` so completed uploads are skipped on a retry. Generated movie revisions should be treated as immutable. Shared hero, profile, finale, and sound assets are published too; their hosted configurations reference Blob URLs. Local source configurations and catalogs remain unchanged, so you can still build the complete offline version. The abstract placeholder SVGs remain in the frontend deployment.
+Open the project folder and run these one-time setup commands. Select the existing birthday project during linking.
+
+```powershell
+npx vercel login
+npx vercel link
+npx vercel env pull .env.local --environment development
+```
+
+Studio reads the public store's `BLOB_READ_WRITE_TOKEN` from untracked `.env.local`, `.env` or the process environment. Keep this credential on the editing computer. The Blob store must be public and connected to the development environment for the last command to retrieve its token.
+
+Studio publishes the Vite viewing build and prepared media separately. It checks that Blob can serve byte ranges before deploying. A retry reuses existing revision files when available. Original uploads and notes stay in the local inbox.
+
+Keep `.cache/blob-map.json` with this editing copy so publishing can reuse uploaded files. Files up to 100 MiB use a single upload request, while larger movies use multipart uploads. Repeated publishes verify cached files before uploading anything missing or changed. To preview changes to names and titles, save the edits and use **View site**. Prepare the movie again when its media or playback settings change.
 
 ### Provide upload credentials in PowerShell
 
